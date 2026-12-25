@@ -2073,3 +2073,362 @@ html[lang="km"] .chapter-body {
     font-size: 0.74rem;
   }
 }
+
+
+/* ==========================================================================
+   DYNAMIC STYLE SYSTEM — Mood Palettes, 3D Book Physics & Motion
+   ========================================================================== */
+
+:root {
+  --brand-gradient: linear-gradient(135deg, #1E3A8A, #2563EB);
+  --aura-1: rgba(37, 99, 235, 0.16);
+  --aura-2: rgba(14, 165, 233, 0.12);
+}
+
+/* Mood 2: Angkor Gold (Warm Royal Crimson & Temple Gold) */
+[data-style-mood="angkor"] {
+  --bg: #FBF7F0;
+  --surface-subtle: #F4EBDD;
+  --border: #E8DAC5;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-soft: #FEF3C7;
+  --accent-border: #FCD34D;
+  --brand-gradient: linear-gradient(135deg, #991B1B, #B45309, #D97706);
+  --aura-1: rgba(180, 83, 9, 0.18);
+  --aura-2: rgba(153, 27, 27, 0.13);
+}
+
+[data-site-theme="dark"][data-style-mood="angkor"] {
+  --bg: #14110F;
+  --surface: #1E1915;
+  --surface-subtle: #28211C;
+  --border: #382E26;
+  --accent: #F59E0B;
+  --accent-hover: #FBBF24;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --aura-1: rgba(245, 158, 11, 0.2);
+  --aura-2: rgba(220, 38, 38, 0.14);
+}
+
+/* Mood 3: Cyber Dev (Electric Cyan & Indigo Tech) */
+[data-style-mood="cyber"] {
+  --bg: #F4F8FB;
+  --surface-subtle: #E9F1F8;
+  --border: #D4E2EE;
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
+  --accent-soft: #E0F2FE;
+  --accent-border: #7DD3FC;
+  --brand-gradient: linear-gradient(135deg, #0F172A, #0284C7, #06B6D4);
+  --aura-1: rgba(6, 182, 212, 0.19);
+  --aura-2: rgba(99, 102, 241, 0.14);
+}
+
+[data-site-theme="dark"][data-style-mood="cyber"] {
+  --bg: #0B1120;
+  --surface: #111A2E;
+  --surface-subtle: #18233C;
+  --border: #243352;
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --aura-1: rgba(56, 189, 248, 0.22);
+  --aura-2: rgba(129, 140, 248, 0.16);
+}
+
+/* Mood 4: Emerald Study (Calm Botanical Green) */
+[data-style-mood="emerald"] {
+  --bg: #F4F9F6;
+  --surface-subtle: #E7F2EC;
+  --border: #D1E4D9;
+  --accent: #047857;
+  --accent-hover: #065F46;
+  --accent-soft: #D1FAE5;
+  --accent-border: #6EE7B7;
+  --brand-gradient: linear-gradient(135deg, #065F46, #059669, #10B981);
+  --aura-1: rgba(16, 185, 129, 0.18);
+  --aura-2: rgba(13, 148, 136, 0.13);
+}
+
+[data-site-theme="dark"][data-style-mood="emerald"] {
+  --bg: #0C1512;
+  --surface: #13211C;
+  --surface-subtle: #1B2E27;
+  --border: #264036;
+  --accent: #34D399;
+  --accent-hover: #6EE7B7;
+  --accent-soft: rgba(52, 211, 153, 0.15);
+  --aura-1: rgba(52, 211, 153, 0.2);
+  --aura-2: rgba(45, 212, 191, 0.14);
+}
+
+/* Smooth Palette Transitions */
+body, .site-header, .hero-card, .book-card, .stat-pill, .pill-btn, .tab-btn, .btn {
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.brand-mark {
+  background: var(--brand-gradient);
+}
+
+/* Header Mood Picker */
+.mood-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.mood-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+}
+
+.mood-dot:hover {
+  transform: scale(1.2);
+}
+
+.mood-dot.active {
+  transform: scale(1.18);
+  border-color: var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.mood-scholar { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+.mood-angkor  { background: linear-gradient(135deg, #991B1B, #D97706); }
+.mood-cyber   { background: linear-gradient(135deg, #0284C7, #06B6D4); }
+.mood-emerald { background: linear-gradient(135deg, #065F46, #10B981); }
+
+/* Scroll-elevated Header */
+.site-header.scrolled {
+  box-shadow: 0 8px 28px rgba(28, 25, 23, 0.08);
+}
+
+/* Dynamic Hero Ambient Floating Glow */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  top: -160px;
+  right: -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-glow, var(--aura-1)) 0%, transparent 68%);
+  filter: blur(18px);
+  animation: floatOrb 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  bottom: -150px;
+  left: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--aura-2) 0%, transparent 70%);
+  filter: blur(22px);
+  animation: floatOrb 16s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+@keyframes floatOrb {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-18px, 14px, 0) scale(1.07); }
+  100% { transform: translate3d(14px, -10px, 0) scale(0.96); }
+}
+
+/* 3D Interactive Book Covers with Paper Edge & Dynamic Specular Sheen */
+.book-cover-stage,
+.hero-stats {
+  perspective: 900px;
+}
+
+.book-cover,
+.hero-cover-preview {
+  transform-style: preserve-3d;
+  will-change: transform;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 30%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow:
+    -5px 10px 22px rgba(0, 0, 0, 0.24),
+    4px 0 0 rgba(255, 255, 255, 0.72),
+    6px 2px 0 rgba(215, 208, 196, 0.78),
+    inset 11px 0 14px -7px rgba(0, 0, 0, 0.42);
+}
+
+.book-cover .cover-sheen,
+.hero-cover-preview .cover-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.book-card:hover .book-cover .cover-sheen,
+.hero-cover-preview:hover .cover-sheen {
+  opacity: 1;
+}
+
+.book-card:hover .book-cover {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px) scale(1.03);
+}
+
+.hero-cover-preview:hover {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.04);
+}
+
+/* Staggered Card Entrance Animation */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.book-card {
+  animation: cardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--card-idx, 0) * 42ms);
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(28, 25, 23, 0.11);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+/* Shimmering Dynamic Progress Bars */
+.mini-progress-fill,
+.reader-progress-fill {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #38BDF8));
+}
+
+.mini-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%);
+  animation: progressShimmer 2.8s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0%   { transform: translateX(-100%); }
+  55%  { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Smooth Reader Chapter Transition */
+@keyframes chapterSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reader-article.chapter-animate {
+  animation: chapterSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Floating Scroll-to-Top FAB in Reader */
+.scroll-top-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--r-border);
+  background: var(--r-surface);
+  color: var(--r-text);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 28;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.scroll-top-fab:hover {
+  transform: translateY(-3px);
+  background: var(--r-accent);
+  color: #FFFFFF;
+  border-color: var(--r-accent);
+}
+
+/* Stat Pill Hover Lift */
+.stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+/* Compact Mobile Mood Picker */
+@media (max-width: 680px) {
+  .mood-picker {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .mood-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .scroll-top-fab {
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .reader-article.chapter-animate,
+  .hero-card::before,
+  .hero-card::after,
+  .mini-progress-fill::after {
+    animation: none !important;
+  }
+
+  .book-cover,
+  .hero-cover-preview {
+    transform: none !important;
+  }
+}

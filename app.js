@@ -11,6 +11,7 @@
   const DEFAULT_STATE = {
     lang: 'en',
     siteTheme: 'light',
+    styleMood: 'scholar',
     readerPrefs: {
       theme: 'light',
       fontSize: 19,
@@ -51,6 +52,8 @@
     searchInput: document.getElementById('search-input'),
     btnAddBook: document.getElementById('btn-add-book'),
     btnSiteTheme: document.getElementById('btn-site-theme'),
+    siteHeader: document.querySelector('.site-header'),
+    moodBtns: document.querySelectorAll('.mood-dot'),
     langBtns: document.querySelectorAll('.lang-btn'),
     heroSection: document.getElementById('hero-section'),
     tabBtns: document.querySelectorAll('.tab-btn'),
@@ -88,6 +91,8 @@
     tocProgressFill: document.getElementById('toc-progress-fill'),
     tocList: document.getElementById('toc-list'),
     readerScrollArea: document.getElementById('reader-scroll-area'),
+    readerArticle: document.getElementById('reader-article'),
+    btnScrollTop: document.getElementById('btn-scroll-top'),
     articleChapterNum: document.getElementById('article-chapter-num'),
     articleReadTime: document.getElementById('article-read-time'),
     articleChapterTitle: document.getElementById('article-chapter-title'),
@@ -223,9 +228,11 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredCloneSafe(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      const validMoods = ['scholar', 'angkor', 'cyber', 'emerald'];
       return {
         lang: parsed.lang === 'km' ? 'km' : 'en',
         siteTheme: parsed.siteTheme === 'dark' ? 'dark' : 'light',
+        styleMood: validMoods.includes(parsed.styleMood) ? parsed.styleMood : 'scholar',
         readerPrefs: {
           ...DEFAULT_STATE.readerPrefs,
           ...(parsed.readerPrefs || {})
@@ -336,6 +343,39 @@
 
   function applySiteTheme() {
     el.html.setAttribute('data-site-theme', state.siteTheme);
+    el.html.setAttribute('data-style-mood', state.styleMood || 'scholar');
+    el.moodBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.mood === (state.styleMood || 'scholar'));
+    });
+  }
+
+  function extractHexFromGradient(gradientStr) {
+    const match = String(gradientStr || '').match(/#[0-9a-fA-F]{6}/);
+    return match ? match[0] : null;
+  }
+
+  function bind3DCoverTilt(container) {
+    if (!container) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+    container.querySelectorAll('.book-cover, .hero-cover-preview').forEach((cover) => {
+      cover.addEventListener('mousemove', (e) => {
+        const rect = cover.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rx = ((0.5 - y) * 14).toFixed(2);
+        const ry = ((x - 0.5) * 16).toFixed(2);
+        cover.style.setProperty('--rx', `${rx}deg`);
+        cover.style.setProperty('--ry', `${ry}deg`);
+        cover.style.setProperty('--mx', `${Math.round(x * 100)}%`);
+        cover.style.setProperty('--my', `${Math.round(y * 100)}%`);
+      });
+      cover.addEventListener('mouseleave', () => {
+        cover.style.setProperty('--rx', '0deg');
+        cover.style.setProperty('--ry', '0deg');
+      });
+    });
   }
 
   function applyReaderPrefs() {
@@ -417,8 +457,11 @@
     const currentChap = book.chapters[prog.chapterIndex] || book.chapters[0];
     const isResuming = startedBooks.length > 0;
 
+    const heroAccentHex = extractHexFromGradient(book.coverGradient);
+    const heroGlowStyle = heroAccentHex ? `style="--hero-glow: ${heroAccentHex}33;"` : '';
+
     el.heroSection.innerHTML = `
-      <div class="hero-card">
+      <div class="hero-card" ${heroGlowStyle}>
         <div class="hero-content">
           <div class="hero-eyebrow">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -461,6 +504,7 @@
 
         <div class="hero-stats">
           <div class="hero-cover-preview" style="background: ${book.coverGradient}" data-open-book="${escapeHtml(book.id)}" title="${escapeHtml(book.title)}">
+            <span class="cover-sheen" aria-hidden="true"></span>
             <span class="cover-subject">${escapeHtml(localizeSubject(rawBook.subject))}</span>
             <span class="cover-title">${escapeHtml(book.title)}</span>
             <span class="cover-author">${escapeHtml(book.author)}</span>
@@ -489,6 +533,7 @@
     });
     const heroUpload = document.getElementById('hero-btn-upload');
     if (heroUpload) heroUpload.addEventListener('click', openAddBookModal);
+    bind3DCoverTilt(el.heroSection);
   }
 
   function renderSubjectPills(books) {
@@ -575,7 +620,7 @@
 
     el.emptyState.classList.add('hidden');
     el.bookGrid.innerHTML = filtered
-      .map((rawBook) => {
+      .map((rawBook, idx) => {
         const book = getLocalizedBook(rawBook);
         const prog = getBookProgress(rawBook);
         const saved = isBookmarked(rawBook.id);
@@ -586,7 +631,7 @@
           : t('btnRead');
 
         return `
-          <article class="book-card">
+          <article class="book-card" style="--card-idx: ${Math.min(idx, 12)}">
             <div class="book-cover-stage" data-open-book="${escapeHtml(book.id)}">
               ${
                 rawBook.isCustom
@@ -603,6 +648,7 @@
                 </svg>
               </button>
               <div class="book-cover" style="background: ${book.coverGradient}">
+                <span class="cover-sheen" aria-hidden="true"></span>
                 <span class="cover-subject">${escapeHtml(localizeSubject(rawBook.subject))}</span>
                 <span class="cover-title">${escapeHtml(book.title)}</span>
                 <span class="cover-author">${escapeHtml(book.author)}</span>
@@ -658,6 +704,8 @@
         deleteCustomBook(btn.dataset.deleteBook);
       });
     });
+
+    bind3DCoverTilt(el.bookGrid);
   }
 
   /* ========================================================================
@@ -743,6 +791,11 @@
 
     el.articleBody.innerHTML = chapter.content;
     renderChapterQuiz(chapter);
+
+    // Trigger smooth chapter slide-in animation
+    el.readerArticle.classList.remove('chapter-animate');
+    void el.readerArticle.offsetWidth;
+    el.readerArticle.classList.add('chapter-animate');
 
     el.chkChapterComplete.checked = isCompleted;
 
@@ -1110,6 +1163,33 @@
       saveState();
     });
 
+    // Dynamic Style Mood Switcher
+    el.moodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mood = btn.dataset.mood || 'scholar';
+        if (state.styleMood === mood) return;
+        state.styleMood = mood;
+        applySiteTheme();
+        saveState();
+        const names = dict().moodNames || {};
+        showToast(t('toastMoodSwitched', names[mood] || mood));
+      });
+    });
+
+    // Sticky header elevation on scroll
+    window.addEventListener('scroll', () => {
+      if (el.siteHeader) {
+        el.siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+      }
+    }, { passive: true });
+
+    // Reader floating Scroll-to-Top button
+    if (el.btnScrollTop) {
+      el.btnScrollTop.addEventListener('click', () => {
+        el.readerScrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
     el.searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderLibrary();
@@ -1180,6 +1260,9 @@
 
     el.readerScrollArea.addEventListener('scroll', () => {
       const ratio = updateScrollBarVisual();
+      if (el.btnScrollTop) {
+        el.btnScrollTop.classList.toggle('hidden', el.readerScrollArea.scrollTop < 260);
+      }
       if (!currentBookId) return;
 
       clearTimeout(scrollSaveTimer);

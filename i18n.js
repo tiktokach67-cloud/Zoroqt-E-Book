@@ -95,6 +95,8 @@ window.I18N = {
     toastLangSwitched: 'Switched language to English',
     toastBookAdded: (t, n) => `Added “${t}” (${n} ${n === 1 ? 'chapter' : 'chapters'})`,
     toastBookDeleted: (t) => `Deleted “${t}”`,
+    toastMoodSwitched: (m) => `Style mood: ${m}`,
+    moodNames: { scholar: 'Scholar Indigo', angkor: 'Angkor Gold', cyber: 'Cyber Dev', emerald: 'Emerald Study' },
     bilingualNotice: ''
   },
   km: {
@@ -188,6 +190,8 @@ window.I18N = {
     toastLangSwitched: 'បានប្តូរភាសាទៅជាភាសាខ្មែរ',
     toastBookAdded: (t, n) => `បានបន្ថែម “${t}” (${n} ជំពូក)`,
     toastBookDeleted: (t) => `បានលុប “${t}”`,
+    toastMoodSwitched: (m) => `រចនាបថពណ៌៖ ${m}`,
+    moodNames: { scholar: 'សិក្សាខៀវ', angkor: 'មាសអង្គរ', cyber: 'បច្ចេកវិទ្យា', emerald: 'មរកត' },
     bilingualNotice: 'ខ្លឹមសារជំពូកលម្អិតសម្រាប់សៀវភៅអន្តរជាតិនេះបង្ហាញជាភាសាអង់គ្លេសសិក្សា អមដោយសេចក្តីសង្ខេបជាភាសាខ្មែរខាងលើ។'
   }
 };

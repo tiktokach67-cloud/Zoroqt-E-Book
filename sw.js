@@ -1,6 +1,6 @@
 /* Zoroqt E-Book — Offline-Ready Service Worker (Wi-Fi, Cellular & Offline) */
 
-const CACHE_NAME = 'zoroqt-ebook-v1';
+const CACHE_NAME = 'zoroqt-ebook-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

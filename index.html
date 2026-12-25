@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-site-theme="light">
+<html lang="en" data-site-theme="light" data-style-mood="scholar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -54,6 +54,12 @@
         </div>
 
         <div class="header-actions">
+          <div class="mood-picker" role="group" aria-label="Dynamic color style" title="Switch visual style">
+            <button type="button" class="mood-dot mood-scholar active" data-mood="scholar" aria-label="Scholar style" title="Scholar"></button>
+            <button type="button" class="mood-dot mood-angkor" data-mood="angkor" aria-label="Angkor Gold style" title="Angkor Gold"></button>
+            <button type="button" class="mood-dot mood-cyber" data-mood="cyber" aria-label="Cyber Dev style" title="Cyber Dev"></button>
+            <button type="button" class="mood-dot mood-emerald" data-mood="emerald" aria-label="Emerald style" title="Emerald"></button>
+          </div>
           <div class="lang-switch" role="group" aria-label="Language switcher">
             <button type="button" class="lang-btn active" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="km">ខ្មែរ</button>
@@ -326,6 +332,9 @@
             </nav>
           </footer>
         </article>
+        <button type="button" class="scroll-top-fab hidden" id="btn-scroll-top" aria-label="Scroll to top" title="Back to top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
       </main>
 
       <!-- Right Sidebar: Chapter Study Notes -->
