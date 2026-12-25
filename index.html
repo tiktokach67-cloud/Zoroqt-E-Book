@@ -142,7 +142,7 @@
   <!-- =========================================================
        E-BOOK READER VIEW
        ========================================================= -->
-  <div id="reader-view" class="view" data-reader-theme="light" data-reader-font="serif" data-reader-width="standard">
+  <div id="reader-view" class="view" data-reader-theme="light" data-reader-font="serif" data-reader-width="standard" data-book-style="book">
     <!-- Top Scroll Progress Strip -->
     <div class="reader-progress-track" aria-hidden="true">
       <div class="reader-progress-fill" id="reader-progress-fill"></div>
@@ -243,6 +243,15 @@
       </div>
 
       <div class="pop-section">
+        <span class="pop-label" data-i18n="bookStyle">Book Layout</span>
+        <div class="segmented-control" id="book-style-control">
+          <button type="button" class="seg-btn active" data-bstyle="book" data-i18n="styleBook">Paper Book</button>
+          <button type="button" class="seg-btn" data-bstyle="clean" data-i18n="styleClean">Clean</button>
+          <button type="button" class="seg-btn" data-bstyle="spread" data-i18n="styleSpread">2-Page</button>
+        </div>
+      </div>
+
+      <div class="pop-section">
         <span class="pop-label" data-i18n="pageWidth">Page Width</span>
         <div class="segmented-control" id="page-width-control">
           <button type="button" class="seg-btn" data-width="narrow" data-i18n="widthNarrow">Narrow</button>
@@ -287,7 +296,12 @@
       <!-- Main Reading Canvas -->
       <main class="reader-scroll-area" id="reader-scroll-area" tabindex="-1">
         <article class="reader-article" id="reader-article">
+          <div class="book-running-head" aria-hidden="true">
+            <span id="running-book-title">Zoroqt E-Book</span>
+            <span id="running-chapter-num">Chapter 1</span>
+          </div>
           <header class="chapter-header">
+            <div class="chapter-ornament" aria-hidden="true">❖</div>
             <div class="chapter-meta-row">
               <span class="chapter-kicker" id="article-chapter-num">Chapter 1</span>
               <span class="dot-sep" aria-hidden="true">·</span>

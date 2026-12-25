@@ -2432,3 +2432,334 @@ body, .site-header, .hero-card, .book-card, .stat-pill, .pill-btn, .tab-btn, .bt
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   BESPOKE BOOK STYLING — Hardcover Covers & Real Book-Page Reader Layouts
+   ========================================================================== */
+
+/* ---- Physical Hardcover Book Covers (Library & Hero) ---- */
+.book-cover,
+.hero-cover-preview {
+  border-radius: 3px 10px 10px 3px;
+  padding: 16px 15px 14px 23px;
+  isolation: isolate;
+}
+
+/* Embossed Hardcover Foil Border Frame */
+.cover-frame {
+  position: absolute;
+  inset: 7px 7px 7px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px 6px 6px 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1px 4px 4px 1px;
+}
+
+/* Gold/Silver Spine Ridges */
+.cover-spine-bands {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 13px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(0, 0, 0, 0.28) 92%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-spine-bands::before,
+.cover-spine-bands::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 2px;
+  height: 2px;
+  background: rgba(253, 224, 71, 0.58);
+  box-shadow: 0 10px 0 rgba(253, 224, 71, 0.35);
+}
+
+.cover-spine-bands::before { top: 22px; }
+.cover-spine-bands::after  { bottom: 26px; }
+
+/* Silk Bookmark Ribbon Peeking at Top-Right */
+.cover-ribbon {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  width: 11px;
+  height: 22px;
+  background: linear-gradient(180deg, #F59E0B, #B45309);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+  pointer-events: none;
+  transition: height 0.2s ease;
+}
+
+.book-card:hover .cover-ribbon,
+.hero-cover-preview:hover .cover-ribbon {
+  height: 28px;
+}
+
+/* Bespoke Decorative Emblem Art on Each Book Cover */
+.cover-emblem {
+  position: absolute;
+  right: 10px;
+  bottom: 24px;
+  width: 68px;
+  height: 68px;
+  color: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.book-card:hover .cover-emblem,
+.hero-cover-preview:hover .cover-emblem {
+  color: rgba(255, 255, 255, 0.28);
+  transform: scale(1.07) rotate(-3deg);
+}
+
+.cover-subject,
+.cover-title,
+.cover-author {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-subject {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  align-self: flex-start;
+  max-width: 82%;
+}
+
+.cover-author {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.69rem;
+  letter-spacing: 0.02em;
+}
+
+/* Textured Stacked Paper Page Edge on Right Side */
+.book-cover,
+.hero-cover-preview {
+  box-shadow:
+    -6px 12px 24px rgba(0, 0, 0, 0.25),
+    3px 0 0 #FAF5E8,
+    4px 0 0 #DDD3BF,
+    6px 1px 0 #F5EFE0,
+    7px 1px 0 #CFC4AE,
+    9px 2px 3px rgba(0, 0, 0, 0.16),
+    inset 12px 0 14px -8px rgba(0, 0, 0, 0.44);
+}
+
+/* Subtle Shelf Base Under Each Book in Card Stage */
+.book-cover-stage {
+  position: relative;
+  padding: 24px 20px 22px;
+  background: linear-gradient(180deg, var(--surface-subtle) 0%, color-mix(in srgb, var(--surface-subtle) 75%, var(--border)) 100%);
+}
+
+.book-cover-stage::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 156px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 25, 23, 0.22) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   READER BOOK-PAGE STYLES (Paper Book | Clean | 2-Page Spread)
+   ========================================================================== */
+
+.book-running-head {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--r-text-muted);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px dashed var(--r-border);
+}
+
+.chapter-ornament {
+  display: none;
+  font-size: 1.05rem;
+  color: var(--r-accent);
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+/* ---- Style 1: Classic Paper Book Sheet ---- */
+#reader-view[data-book-style="book"] .reader-scroll-area {
+  background: color-mix(in srgb, var(--r-bg) 88%, #000000 12%);
+  padding: 32px 24px 72px;
+}
+
+#reader-view[data-reader-theme="dark"][data-book-style="book"] .reader-scroll-area {
+  background: #0B0C0F;
+}
+
+#reader-view[data-book-style="book"] .reader-article {
+  background: var(--r-surface);
+  border: 1px solid var(--r-border);
+  border-radius: 4px 12px 12px 4px;
+  padding: 46px 56px 52px;
+  position: relative;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.1),
+    inset 18px 0 24px -18px rgba(0, 0, 0, 0.18),
+    4px 4px 0 -1px var(--r-surface),
+    4px 4px 0 0 var(--r-border),
+    8px 8px 0 -1px var(--r-surface),
+    8px 8px 0 0 var(--r-border);
+}
+
+#reader-view[data-book-style="book"] .book-running-head {
+  display: flex;
+}
+
+#reader-view[data-book-style="book"] .chapter-header {
+  text-align: center;
+  padding-bottom: 28px;
+  margin-bottom: 34px;
+}
+
+#reader-view[data-book-style="book"] .chapter-ornament {
+  display: block;
+}
+
+#reader-view[data-book-style="book"] .chapter-meta-row {
+  justify-content: center;
+}
+
+#reader-view[data-book-style="book"] .chapter-subtitle {
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+/* Classic Editorial Drop Cap (English only — preserves Khmer stacked script cleanly!) */
+html[lang="en"] #reader-view[data-book-style="book"] .chapter-body > p:first-of-type::first-letter,
+html[lang="en"] #reader-view[data-book-style="spread"] .chapter-body > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.35em;
+  line-height: 0.84;
+  font-weight: 600;
+  color: var(--r-accent);
+  padding: 4px 10px 2px 0;
+}
+
+/* ---- Style 3: Open 2-Page Book Spread (Desktop) ---- */
+#reader-view[data-book-style="spread"] .reader-scroll-area {
+  background: color-mix(in srgb, var(--r-bg) 86%, #000000 14%);
+  padding: 28px 24px 68px;
+}
+
+#reader-view[data-reader-theme="dark"][data-book-style="spread"] .reader-scroll-area {
+  background: #0B0C0F;
+}
+
+#reader-view[data-book-style="spread"] .reader-article {
+  max-width: 1080px;
+  background: var(--r-surface);
+  border: 1px solid var(--r-border);
+  border-radius: 10px;
+  padding: 44px 54px 50px;
+  position: relative;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.14),
+    0 0 0 1px var(--r-border);
+}
+
+#reader-view[data-book-style="spread"] .book-running-head {
+  display: flex;
+}
+
+#reader-view[data-book-style="spread"] .chapter-ornament {
+  display: block;
+}
+
+#reader-view[data-book-style="spread"] .chapter-header {
+  text-align: center;
+}
+
+#reader-view[data-book-style="spread"] .chapter-meta-row {
+  justify-content: center;
+}
+
+@media (min-width: 980px) {
+  #reader-view[data-book-style="spread"] .reader-article::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 50%;
+    width: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.045) 45%,
+      rgba(0, 0, 0, 0.085) 50%,
+      rgba(0, 0, 0, 0.045) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  #reader-view[data-book-style="spread"] .chapter-body {
+    column-count: 2;
+    column-gap: 64px;
+    column-rule: 1px solid color-mix(in srgb, var(--r-border) 65%, transparent);
+  }
+
+  #reader-view[data-book-style="spread"] .chapter-body .key-concept,
+  #reader-view[data-book-style="spread"] .chapter-body pre,
+  #reader-view[data-book-style="spread"] .chapter-body .formula-box,
+  #reader-view[data-book-style="spread"] .chapter-body blockquote {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 680px) {
+  #reader-view[data-book-style="book"] .reader-scroll-area,
+  #reader-view[data-book-style="spread"] .reader-scroll-area {
+    padding: 14px 10px 56px;
+  }
+
+  #reader-view[data-book-style="book"] .reader-article,
+  #reader-view[data-book-style="spread"] .reader-article {
+    padding: 26px 20px 34px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+}

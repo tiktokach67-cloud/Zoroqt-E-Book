@@ -17,7 +17,8 @@
       fontSize: 19,
       fontFamily: 'serif',
       lineHeight: 1.75,
-      width: 'standard'
+      width: 'standard',
+      bookStyle: 'book'
     },
     progress: {},
     bookmarks: [],
@@ -92,6 +93,8 @@
     tocList: document.getElementById('toc-list'),
     readerScrollArea: document.getElementById('reader-scroll-area'),
     readerArticle: document.getElementById('reader-article'),
+    runningBookTitle: document.getElementById('running-book-title'),
+    runningChapterNum: document.getElementById('running-chapter-num'),
     btnScrollTop: document.getElementById('btn-scroll-top'),
     articleChapterNum: document.getElementById('article-chapter-num'),
     articleReadTime: document.getElementById('article-read-time'),
@@ -119,6 +122,7 @@
     fontFamilyBtns: document.querySelectorAll('#font-family-control .seg-btn'),
     lineHeightVal: document.getElementById('line-height-val'),
     lineHeightBtns: document.querySelectorAll('#line-height-control .seg-btn'),
+    bookStyleBtns: document.querySelectorAll('#book-style-control .seg-btn'),
     pageWidthBtns: document.querySelectorAll('#page-width-control .seg-btn'),
 
     // Add Book Modal
@@ -380,9 +384,11 @@
 
   function applyReaderPrefs() {
     const p = state.readerPrefs;
+    const bStyle = ['book', 'clean', 'spread'].includes(p.bookStyle) ? p.bookStyle : 'book';
     el.readerView.setAttribute('data-reader-theme', p.theme);
     el.readerView.setAttribute('data-reader-font', p.fontFamily);
     el.readerView.setAttribute('data-reader-width', p.width);
+    el.readerView.setAttribute('data-book-style', bStyle);
     el.readerView.style.setProperty('--r-font-size', `${p.fontSize}px`);
     el.readerView.style.setProperty('--r-line-height', String(p.lineHeight));
 
@@ -399,9 +405,49 @@
     el.lineHeightBtns.forEach((btn) => {
       btn.classList.toggle('active', parseFloat(btn.dataset.lh) === p.lineHeight);
     });
+    el.bookStyleBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.bstyle === bStyle);
+    });
     el.pageWidthBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.width === p.width);
     });
+  }
+
+  function getBookEmblemSvg(bookId, subject) {
+    const emblems = {
+      'hist-khmer-empire':
+        '<path d="M12 3l1.8 4.2h2.4L14.8 11h3.2l1.5 3.5H21v4.5H3v-4.5h1.5L6 11h3.2L7.8 7.2h2.4L12 3zm-6.5 8l1.2-3 1.2 3m10.6 0l-1.2-3-1.2 3M5 19h14v2H5z"/>',
+      'hist-khmer-stories':
+        '<path d="M12 4c2.4 3.2 3 6.2 0 10-3-3.8-2.4-6.8 0-10zm0 10c4-1 7 1.2 8 4.5-3.2 1.2-6 .2-8-1.8-2 2-4.8 3-8 1.8 1-3.3 4-5.5 8-4.5zm-4.5-6C5 9 3.6 11.5 4 14.5c2.2-.2 4-1.2 5-2.8m7.5-3.7C19 9 20.4 11.5 20 14.5c-2.2-.2-4-1.2-5-2.8"/>',
+      'se-clean-architecture':
+        '<polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/><polygon points="12 7 16.5 9.8 16.5 14.2 12 17 7.5 14.2 7.5 9.8"/>',
+      'se-algorithms':
+        '<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="4" cy="19" r="2"/><circle cx="9.5" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M10.4 6.6 7.4 10.4m6.2-3.8 3 3.8M5.2 14l-.8 3m2.4-3 1.8 3m9.4-3v3"/>',
+      'se-system-design':
+        '<rect x="3" y="4" width="18" height="4.5" rx="1.5"/><rect x="3" y="10" width="18" height="4.5" rx="1.5"/><rect x="3" y="16" width="18" height="4.5" rx="1.5"/><circle cx="7" cy="6.2" r=".8"/><circle cx="7" cy="12.2" r=".8"/><circle cx="7" cy="18.2" r=".8"/>',
+      'se-devops-testing':
+        '<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2c0 4-3 4.8-12 4.8"/>',
+      'se-web-apis':
+        '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/>',
+      'hist-ancient':
+        '<path d="M4 20h16M5 17h14M6 7h12M4 5l8-2 8 2M7 7v10M12 7v10M17 7v10"/>',
+      'hist-rome-silkroad':
+        '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>',
+      'hist-medieval-renaissance':
+        '<circle cx="12" cy="12" r="9"/><polygon points="12 5 14.5 12 12 19 9.5 12"/>',
+      'hist-modern':
+        '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-2.9-7.1-2.1 2.1M7 17l-2.1 2.1m0-14.2L7 7m10 10 2.1 2.1"/>',
+      'hist-computing':
+        '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>'
+    };
+
+    const inner =
+      emblems[bookId] ||
+      (subject === 'History'
+        ? '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
+        : '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/>');
+
+    return `<svg class="cover-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
   }
 
   /* ========================================================================
@@ -504,7 +550,11 @@
 
         <div class="hero-stats">
           <div class="hero-cover-preview" style="background: ${book.coverGradient}" data-open-book="${escapeHtml(book.id)}" title="${escapeHtml(book.title)}">
+            <span class="cover-spine-bands" aria-hidden="true"></span>
+            <span class="cover-frame" aria-hidden="true"></span>
+            <span class="cover-ribbon" aria-hidden="true"></span>
             <span class="cover-sheen" aria-hidden="true"></span>
+            ${getBookEmblemSvg(rawBook.id, rawBook.subject)}
             <span class="cover-subject">${escapeHtml(localizeSubject(rawBook.subject))}</span>
             <span class="cover-title">${escapeHtml(book.title)}</span>
             <span class="cover-author">${escapeHtml(book.author)}</span>
@@ -648,7 +698,11 @@
                 </svg>
               </button>
               <div class="book-cover" style="background: ${book.coverGradient}">
+                <span class="cover-spine-bands" aria-hidden="true"></span>
+                <span class="cover-frame" aria-hidden="true"></span>
+                <span class="cover-ribbon" aria-hidden="true"></span>
                 <span class="cover-sheen" aria-hidden="true"></span>
+                ${getBookEmblemSvg(rawBook.id, rawBook.subject)}
                 <span class="cover-subject">${escapeHtml(localizeSubject(rawBook.subject))}</span>
                 <span class="cover-title">${escapeHtml(book.title)}</span>
                 <span class="cover-author">${escapeHtml(book.author)}</span>
@@ -779,6 +833,8 @@
     el.tocBookTitle.textContent = book.title;
 
     el.articleChapterNum.textContent = t('chapterNum', currentChapterIdx + 1);
+    if (el.runningBookTitle) el.runningBookTitle.textContent = book.title;
+    if (el.runningChapterNum) el.runningChapterNum.textContent = t('chapterNum', currentChapterIdx + 1);
     el.articleReadTime.textContent = chapter.readTime || '5 min read';
     el.articleChapterTitle.textContent = chapter.title;
     el.articleChapterSummary.textContent = chapter.summary || '';
@@ -1358,6 +1414,14 @@
     el.lineHeightBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.readerPrefs.lineHeight = parseFloat(btn.dataset.lh);
+        applyReaderPrefs();
+        saveState();
+      });
+    });
+
+    el.bookStyleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.readerPrefs.bookStyle = btn.dataset.bstyle;
         applyReaderPrefs();
         saveState();
       });
